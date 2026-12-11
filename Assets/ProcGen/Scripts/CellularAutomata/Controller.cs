@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,24 +7,24 @@ using UnityEngine;
 /// </summary>
 public class Controller : MonoBehaviour
 {
-    [Title("Broadcasting on")]
-    [PropertyTooltip("KeyCode: Q")]
+    [Header("Broadcasting on")]
+    [Tooltip("KeyCode: Q")]
     [SerializeField] private EventChannelVoid _eventCreateGrid;
-    [PropertyTooltip("KeyCode: W")]
+    [Tooltip("KeyCode: W")]
     [SerializeField] private EventChannelVoid _eventResetGrid;
-    [PropertyTooltip("KeyCode: A")]
+    [Tooltip("KeyCode: A")]
     [SerializeField] private EventChannelVoid _eventInitializeStates;
-    [PropertyTooltip("KeyCode: S")]
+    [Tooltip("KeyCode: S")]
     [SerializeField] private EventChannelVoid _eventRunCellularAutomata;
-    [PropertyTooltip("KeyCode: D")]
+    [Tooltip("KeyCode: D")]
     [SerializeField] private EventChannelVoid _eventStopCellularAutomata;
-    [PropertyTooltip("KeyCode: Z")]
+    [Tooltip("KeyCode: Z")]
     [SerializeField] private EventChannelVoid _eventFillHoles;
-    [PropertyTooltip("KeyCode: X")]
+    [Tooltip("KeyCode: X")]
     [SerializeField] private EventChannelVoid _eventDeleteSmallIslands;
-    [PropertyTooltip("KeyCode: C")]
+    [Tooltip("KeyCode: C")]
     [SerializeField] private EventChannelVoid _eventRunFloodFill;
-    [PropertyTooltip("KeyCode: V")]
+    [Tooltip("KeyCode: V")]
     [SerializeField] private EventChannelVoid _eventAddEdgesToIslands;
 
     void Update() 

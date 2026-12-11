@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +12,6 @@ public class EventChannelRegions : ScriptableObject
 {
 	public UnityAction<int[,]> OnEventRaised;
 
-	[Button("Raise Event")]
 	public void RaiseEvent(int[,] value)
 	{
 		if (OnEventRaised != null)

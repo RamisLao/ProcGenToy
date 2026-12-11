@@ -58,3 +58,8 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+
+# Odin Inspector (paid plugin, not redistributable)
+/[Aa]ssets/[Pp]lugins/[Ss]irenix/
+/[Aa]ssets/[Pp]lugins/[Ss]irenix.meta
+/[Uu]ser[Ss]ettings/

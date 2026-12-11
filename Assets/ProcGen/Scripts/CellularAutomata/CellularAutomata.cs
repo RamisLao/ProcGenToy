@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +12,7 @@ public class CellularAutomata : MonoBehaviour
     [SerializeField] private CACondition _caCondition;
     [SerializeField] private VariableGrid _variableGrid;
 
-    [Title("Listening on")]
+    [Header("Listening on")]
     [SerializeField] private EventChannelVoid _eventInitializeStates;
     [SerializeField] private EventChannelVoid _eventRunIterations;
     [SerializeField] private EventChannelVoid _eventStopIterations;
@@ -30,6 +29,8 @@ public class CellularAutomata : MonoBehaviour
     // Use the probability distributions in _caSettings to set the states of cells in _variableGrid in a pseudo random manner
     private void InitializeStates()
     {
+        if (_variableGrid.Value == null) return;
+
         for (int i = 0; i < _variableGrid.Value.Length; i++)
         {
             for (int j = 0; j < _variableGrid.Value[0].Length; j++)

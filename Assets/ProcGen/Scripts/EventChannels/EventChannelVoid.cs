@@ -1,5 +1,4 @@
-﻿using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
@@ -10,7 +9,7 @@ public class EventChannelVoid : ScriptableObject
 {
 	public UnityAction OnEventRaised;
 
-	[Button("Raise Event")]
+	[ContextMenu("Raise Event")]
 	public void RaiseEvent()
 	{
 		if (OnEventRaised != null)

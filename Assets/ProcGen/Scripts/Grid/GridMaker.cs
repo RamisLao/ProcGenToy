@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Sirenix.OdinInspector;
 
 /// <summary>
 /// This class is responsible for creating the base grid and storing it in VariableGrid.
@@ -9,20 +8,20 @@ using Sirenix.OdinInspector;
 /// </summary>
 public class GridMaker : MonoBehaviour
 {
-    [Title("Settings")]
+    [Header("Settings")]
     [SerializeField] private GridSettings _gridSettings;
 
-    [Title("State Data")]
+    [Header("State Data")]
     [SerializeField] private CellStateData _floorStateData;
     [SerializeField] private CellStateData _defaultStateData;
 
-    [Title("Prefabs")]
+    [Header("Prefabs")]
     [SerializeField] private Cell _cellPrefab;
 
-    [Title("Variables")]
+    [Header("Variables")]
     [SerializeField] private VariableGrid _variableGrid;
     
-    [Title("Listening on")]
+    [Header("Listening on")]
     [SerializeField] private EventChannelVoid _eventCreateGrid;
     [SerializeField] private EventChannelVoid _eventResetGrid;
 

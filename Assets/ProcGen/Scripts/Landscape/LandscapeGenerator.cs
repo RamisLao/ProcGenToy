@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,21 +28,21 @@ public struct OccupiedNeighborCells
 /// </summary>
 public class LandscapeGenerator : MonoBehaviour
 {
-    [Title("Settings")]
+    [Header("Settings")]
     [SerializeField] private SettingsLandscapeGeneration _settingsLandscapeGeneration;
 
-    [Title("Base States")]
+    [Header("Base States")]
     [SerializeField] private CellStateData _wallState;
     [SerializeField] private CellStateData _defaultState;
 
-    [Title("Edge States")]
+    [Header("Edge States")]
     [SerializeField] private CellStateData _oneSidedEdge;
     [SerializeField] private CellStateData _twoSidedEdge;
 
-    [Title("Variables")]
+    [Header("Variables")]
     [SerializeField] private VariableGrid _variableGrid;
 
-    [Title("Listening on")]
+    [Header("Listening on")]
     [SerializeField] private EventChannelVoid _eventFillHoles;
     [SerializeField] private EventChannelVoid _eventRunFloodFill;
     [SerializeField] private EventChannelVoid _eventDeleteSmallIslands;
@@ -65,6 +64,8 @@ public class LandscapeGenerator : MonoBehaviour
     // Floor states with 3 adjacent wall states are very hard to manage, so we fill them instead
     private void FillFloorStatesWith3AdjacentWalls()
     {
+        if (_variableGrid.Value == null) return;
+
         for (int x = 0; x < _variableGrid.Value.Length; x++)
         {
             for (int y = 0; y < _variableGrid.Value[0].Length; y++)
@@ -80,6 +81,8 @@ public class LandscapeGenerator : MonoBehaviour
     // Get all islands in the grid, measure them, and then delete the islands that are smaller than the MinimumIslandSize
     private void DeleteSmallIslands()
     {
+        if (_variableGrid.Value == null) return;
+
         _islandRegions = FloodFill.FindDistinctRegions(_variableGrid.Value, _defaultState);
         _islandRegionsSizes = FloodFill.GetSizeOfRegions(_islandRegions);
         for (int x = 0; x < _islandRegions.GetLength(0); x++)
@@ -102,6 +105,8 @@ public class LandscapeGenerator : MonoBehaviour
     // Apply the FloodFill algorithm to the grid
     private void ApplyFloodFill()
     {
+        if (_variableGrid.Value == null) return;
+
         // Find all regions that are only floor
         _floorRegions = FloodFill.FindDistinctRegions(_variableGrid.Value, _wallState);
         // Get the sized of all those regions
@@ -115,6 +120,8 @@ public class LandscapeGenerator : MonoBehaviour
     // For visual purposes, add edge meshes to all the edges of the islands
     private void AddEdgesToIslands()
     {
+        if (_variableGrid.Value == null) return;
+
         for (int x = 0; x < _variableGrid.Value.Length; x++)
         {
             for (int y = 0; y < _variableGrid.Value[0].Length; y++)
